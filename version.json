@@ -1,0 +1,22 @@
+{
+  "websiteVersion": "2.1.0",
+  "templateSchema": 1,
+  "appName": "QR-Stock Organizer",
+  "requiredFiles": [
+    "index.html",
+    "css/styles.css",
+    "js/config.js",
+    "js/cache.js",
+    "js/store.js",
+    "js/qr-scanner.js",
+    "js/app.js",
+    "assets/icon.svg",
+    "assets/favicon.svg",
+    "version.json"
+  ],
+  "changelog": [
+    "2.1.0: Smart Data Loading & Centralized Cache — single aggregated bootstrap request, persistent IndexedDB cache with 5-minute freshness & background refresh, offline mode, zero-API navigation/filtering/QR scanning, memoized selectors, loading skeletons, and list pagination.",
+    "2.0.0: Premium Hybrid UI/UX redesign with dark navy navigation, light workspace, Hybrid/Light/Dark theme switcher, responsive mobile bottom navigation, Stock overview, and read-only Duplicates view.",
+    "1.0.0: Initial modular production-ready live inventory website with QR location lookup, safe HTTPS Apps Script integration, and zero demo data."
+  ]
+}

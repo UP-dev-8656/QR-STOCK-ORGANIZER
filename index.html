@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="hybrid">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QR-Stock Organizer — Live Inventory Dashboard</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Drawer Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop hidden" aria-hidden="true"></div>
+
+    <!-- Fixed Dark Navy Sidebar (Desktop) / Slide-out Drawer (Mobile) -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-brand">
+        <img src="assets/icon.svg" alt="QR-Stock Organizer logo" class="brand-logo" />
+        <div class="brand-copy">
+          <div id="sidebar-company" class="brand-name">QR-Stock</div>
+          <div class="brand-tag">Enterprise ERP Mirror</div>
+        </div>
+        <button id="sidebar-collapse-btn" type="button" class="sidebar-collapse-btn desktop-only" aria-label="Collapse sidebar" title="Toggle sidebar">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button id="sidebar-close-btn" type="button" class="icon-btn mobile-only" aria-label="Close navigation menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" role="tablist">
+        <div class="nav-group-label">Overview</div>
+        <button type="button" class="nav-item active" data-page="dashboard">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button type="button" class="nav-item" data-page="products">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg>
+          <span>Products</span>
+        </button>
+        <button type="button" class="nav-item" data-page="stock" title="Inventory">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          <span>Inventory</span>
+        </button>
+        <div class="nav-group-label">Warehouse</div>
+        <button type="button" class="nav-item" data-page="halls" title="Hall-Wise Inventory">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21V9l9-5 9 5v12"/><path d="M9 21v-8h6v8"/><path d="M3 21h18"/></svg>
+          <span>Hall-Wise Inventory</span>
+        </button>
+        <button type="button" class="nav-item" data-page="locations" title="Locations">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>
+          <span>Locations</span>
+        </button>
+        <button type="button" class="nav-item" data-page="scanner" title="QR Scanner">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="10" height="10" rx="1"/></svg>
+          <span>QR Scanner</span>
+        </button>
+
+        <div class="nav-group-label">Operations</div>
+        <button type="button" class="nav-item" data-page="transactions">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4"/></svg>
+          <span>Transactions</span>
+        </button>
+        <button type="button" class="nav-item" data-page="production">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h20M4 20V8l5 3V8l5 3V4l6 4v12"/></svg>
+          <span>Production</span>
+        </button>
+        <button type="button" class="nav-item" data-page="weight-ledger">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 7h14M6 7l-3 7h6l-3-7M18 7l-3 7h6l-3-7"/></svg>
+          <span>Weight Ledger</span>
+        </button>
+        <button type="button" class="nav-item" data-page="duplicates">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg>
+          <span>Duplicates</span>
+          <span id="sidebar-dup-pill" class="nav-pill warn hidden">0</span>
+        </button>
+        <button type="button" class="nav-item" data-page="reports">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+          <span>Reports</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="theme-label">Appearance</div>
+        <div class="theme-switcher" role="group" aria-label="Theme mode">
+          <button type="button" class="theme-btn active" data-theme-mode="hybrid">Hybrid</button>
+          <button type="button" class="theme-btn" data-theme-mode="light">Light</button>
+          <button type="button" class="theme-btn" data-theme-mode="dark">Dark</button>
+        </div>
+        <div class="sidebar-meta">
+          <span id="footer-version">Website v2.0.0</span>
+          <span class="readonly-pill">Read-Only</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menu-toggle-btn" type="button" class="icon-btn mobile-only" aria-label="Open navigation menu">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1 id="page-title">Dashboard</h1>
+            <div class="topbar-subtitle" id="sync-subtitle">Live Google Sheets Read-Only Inventory Mirror</div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span id="today-date" class="topbar-date desktop-only"></span>
+          <span id="cache-status-pill" class="badge neutral hidden" title="Data source and freshness"></span>
+          <button id="topbar-refresh-btn" type="button" class="btn-outline btn-sm" title="Fetch latest data from Google Sheets" disabled>Refresh</button>
+          <button id="toggle-connect-btn" type="button" class="btn-outline btn-sm">Connection</button>
+          <span id="sync-badge" class="badge neutral">Not Connected</span>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- Connection Panel -->
+        <section id="connection-card" class="card connection-card">
+          <div class="controls">
+            <input id="endpoint-input" type="url" placeholder="https://script.google.com/macros/s/.../exec" aria-label="Google Apps Script Web App URL" />
+            <input id="token-input" type="password" placeholder="Optional Sync API Secret" aria-label="Optional Sync API Secret" />
+            <button id="load-btn" type="button" class="btn-primary">Load Live Data</button>
+            <button id="refresh-btn" type="button" class="btn-outline" disabled>Refresh</button>
+          </div>
+          <div class="helper-text">
+            Connects directly to your HTTPS Google Apps Script Web App URL (read-only, zero demo data). Optional secrets stay in browser memory only.
+          </div>
+        </section>
+
+        <div id="status-banner" class="banner" role="status"></div>
+        <div id="error-retry-bar" class="retry-bar hidden" role="alert">
+          <span id="error-retry-text">Could not load inventory data.</span>
+          <button id="error-retry-btn" type="button" class="btn-primary btn-sm">Retry</button>
+        </div>
+        <div id="dup-banner" class="banner" role="alert"></div>
+
+        <!-- First-visit Loading Skeleton (hidden when cached data exists) -->
+        <section id="loading-skeleton" class="hidden" aria-busy="true" aria-label="Loading inventory dashboard">
+          <div class="kpi-grid">
+            <div class="card skeleton-card"><div class="skeleton-line short"></div><div class="skeleton-line tall"></div><div class="skeleton-line med"></div></div>
+            <div class="card skeleton-card"><div class="skeleton-line short"></div><div class="skeleton-line tall"></div><div class="skeleton-line med"></div></div>
+            <div class="card skeleton-card"><div class="skeleton-line short"></div><div class="skeleton-line tall"></div><div class="skeleton-line med"></div></div>
+            <div class="card skeleton-card"><div class="skeleton-line short"></div><div class="skeleton-line tall"></div><div class="skeleton-line med"></div></div>
+            <div class="card skeleton-card"><div class="skeleton-line short"></div><div class="skeleton-line tall"></div><div class="skeleton-line med"></div></div>
+            <div class="card skeleton-card"><div class="skeleton-line short"></div><div class="skeleton-line tall"></div><div class="skeleton-line med"></div></div>
+          </div>
+          <div class="two-col">
+            <div class="card skeleton-card"><div class="skeleton-line med"></div><div class="skeleton-line block"></div></div>
+            <div class="card skeleton-card"><div class="skeleton-line med"></div><div class="skeleton-line block"></div></div>
+          </div>
+        </section>
+
+        <!-- PAGE 1: DASHBOARD -->
+        <section id="page-dashboard" class="page-panel">
+          <div class="kpi-grid">
+            <div class="card kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Total Products</span>
+                <span class="kpi-dot blue"></span>
+              </div>
+              <div class="kpi-value" id="kpi-products">0</div>
+              <div class="kpi-sub">Active SKUs</div>
+            </div>
+            <div class="card kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Total Stock Qty</span>
+                <span class="kpi-dot teal"></span>
+              </div>
+              <div class="kpi-value kpi-units-text" id="kpi-qty">0</div>
+              <div class="kpi-sub">Separated by unit</div>
+            </div>
+            <div class="card kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Total Stock Value</span>
+                <span class="kpi-dot green"></span>
+              </div>
+              <div class="kpi-value accent-teal" id="kpi-value">—</div>
+              <div class="kpi-sub">Weighted avg cost</div>
+            </div>
+            <div class="card kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Low Stock Items</span>
+                <span class="kpi-dot amber"></span>
+              </div>
+              <div class="kpi-value accent-amber" id="kpi-low">0</div>
+              <div class="kpi-sub">Reorder alerts</div>
+            </div>
+            <div class="card kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Total Locations</span>
+                <span class="kpi-dot navy"></span>
+              </div>
+              <div class="kpi-value" id="kpi-locations">0</div>
+              <div class="kpi-sub">Permanent QR IDs</div>
+            </div>
+            <div class="card kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Transactions</span>
+                <span class="kpi-dot teal"></span>
+              </div>
+              <div class="kpi-value" id="kpi-tx">0</div>
+              <div class="kpi-sub" id="kpi-sync-sub">Sync idle</div>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="card">
+              <div class="card-head">
+                <h2>Stock Movement Summary</h2>
+                <span class="badge neutral">Recent Ledger</span>
+              </div>
+              <div id="movement-chart" class="chart-box"></div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <h2>Low Stock Alerts</h2>
+                <button type="button" class="link-btn" data-jump="products">View Products</button>
+              </div>
+              <div id="dash-lowstock" class="table-wrap"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Hall-Wise Inventory</h2>
+              <button type="button" class="link-btn" data-jump="halls">View All Halls</button>
+            </div>
+            <div id="dash-hall-cards" class="hall-grid"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Recent Transactions</h2>
+              <button type="button" class="link-btn" data-jump="transactions">View All</button>
+            </div>
+            <div id="dash-recent-tx" class="table-wrap"></div>
+          </div>
+        </section>
+
+        <!-- PAGE 2: PRODUCTS -->
+        <section id="page-products" class="page-panel hidden">
+          <div class="card">
+            <div class="controls">
+              <input id="products-search" type="search" placeholder="Search product name, SKU or category..." aria-label="Search products" />
+              <select id="products-type-filter" aria-label="Filter by inventory type">
+                <option value="">All Types</option>
+                <option value="RAW_MATERIAL">Raw Material</option>
+                <option value="FINISHED_GOODS">Finished Goods</option>
+                <option value="OTHER">Other</option>
+              </select>
+              <label class="toggle-chip">
+                <input id="products-low-only" type="checkbox" />
+                <span>Low Stock Only</span>
+              </label>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h2>Products Catalog</h2>
+              <span id="products-count" class="badge neutral">0</span>
+            </div>
+            <div id="tab-products" class="table-wrap"></div>
+            <div id="products-pagination" class="pagination-bar"></div>
+          </div>
+        </section>
+
+        <!-- PAGE 3: STOCK OVERVIEW -->
+        <section id="page-stock" class="page-panel hidden">
+          <div class="card">
+            <div class="controls">
+              <input id="stock-search" type="search" placeholder="Search product, SKU, hall or row..." aria-label="Search stock" />
+              <select id="stock-location-filter" aria-label="Filter by location">
+                <option value="">All Locations</option>
+              </select>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h2>Stock Balances &amp; Valuation</h2>
+              <span id="stock-count" class="badge neutral">0</span>
+            </div>
+            <div id="tab-stock" class="table-wrap"></div>
+            <div id="stock-pagination" class="pagination-bar"></div>
+          </div>
+        </section>
+
+        <!-- PAGE 3B: HALL-WISE INVENTORY -->
+        <section id="page-halls" class="page-panel hidden">
+          <div class="card hall-hero-card">
+            <div class="card-head">
+              <div>
+                <h2>Hall-Wise Inventory Dashboard</h2>
+                <div class="helper-text hall-hero-sub">Grouped by Hall UUID • Unit-Separated Quantities • Product Master Rate Valuation (Read-Only)</div>
+              </div>
+              <div class="controls" style="flex:0 0 auto;">
+                <button type="button" class="btn-primary btn-sm export-csv-btn" data-export="halls">Export CSV</button>
+                <button id="halls-print-btn" type="button" class="btn-outline btn-sm">Print</button>
+              </div>
+            </div>
+            <div class="kpi-grid hall-kpi-strip">
+              <div class="hall-hero-stat"><span id="hw-halls-count" class="hall-hero-val">0</span><span class="hall-hero-lbl">Halls</span></div>
+              <div class="hall-hero-stat"><span id="hw-occupied-rows" class="hall-hero-val">0</span><span class="hall-hero-lbl">Occupied Rows</span></div>
+              <div class="hall-hero-stat"><span id="hw-empty-rows" class="hall-hero-val">0</span><span class="hall-hero-lbl">Empty Rows</span></div>
+              <div class="hall-hero-stat"><span id="hw-skus" class="hall-hero-val">0</span><span class="hall-hero-lbl">Distinct SKUs</span></div>
+            </div>
+            <div class="hall-hero-value-row">
+              <div>
+                <div class="hall-hero-lbl">TOTAL STOCK VALUE</div>
+                <div id="hw-total-value" class="hall-hero-money mono">—</div>
+              </div>
+              <div id="hw-unit-totals" class="hall-hero-units mono">0</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="controls">
+              <input id="halls-search" type="search" placeholder="Search product name, code or hall..." aria-label="Search hall inventory" />
+              <select id="halls-filter-hall" aria-label="Filter by hall">
+                <option value="">All Halls</option>
+              </select>
+              <select id="halls-filter-category" aria-label="Filter by category">
+                <option value="">All Categories</option>
+              </select>
+              <select id="halls-filter-occupancy" aria-label="Filter by row occupancy">
+                <option value="ALL">All Rows</option>
+                <option value="OCCUPIED">Occupied Only</option>
+                <option value="EMPTY">Empty Only</option>
+              </select>
+              <select id="halls-sort" aria-label="Sort products">
+                <option value="NAME_ASC">Sort: Name A–Z</option>
+                <option value="QTY_DESC">Sort: Highest Qty</option>
+                <option value="VALUE_DESC">Sort: Highest Value</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="halls-card-grid" class="hall-grid"></div>
+        </section>
+
+        <!-- PAGE 3C: HALL DETAILS -->
+        <section id="page-hall-detail" class="page-panel hidden">
+          <div class="card hall-hero-card">
+            <div class="card-head">
+              <div>
+                <h2 id="hd-title">Hall Details</h2>
+                <div id="hd-subtitle" class="helper-text hall-hero-sub"></div>
+              </div>
+              <div class="controls" style="flex:0 0 auto;">
+                <button id="hd-back-btn" type="button" class="btn-outline btn-sm">Back to Halls</button>
+                <button id="hd-export-btn" type="button" class="btn-primary btn-sm">Export Hall CSV</button>
+              </div>
+            </div>
+            <div class="kpi-grid hall-kpi-strip">
+              <div class="hall-hero-stat"><span id="hd-products-count" class="hall-hero-val">0</span><span class="hall-hero-lbl">Products</span></div>
+              <div class="hall-hero-stat"><span id="hd-occupied-rows" class="hall-hero-val">0</span><span class="hall-hero-lbl">Occupied</span></div>
+              <div class="hall-hero-stat"><span id="hd-empty-rows" class="hall-hero-val">0</span><span class="hall-hero-lbl">Empty</span></div>
+              <div class="hall-hero-stat"><span id="hd-total-rows" class="hall-hero-val">0</span><span class="hall-hero-lbl">Total Rows</span></div>
+            </div>
+            <div class="hall-hero-value-row">
+              <div>
+                <div class="hall-hero-lbl">HALL STOCK VALUE</div>
+                <div id="hd-total-value" class="hall-hero-money mono">—</div>
+              </div>
+              <div id="hd-unit-totals" class="hall-hero-units mono">0</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="controls">
+              <input id="hd-search" type="search" placeholder="Search product name, code or row..." aria-label="Search hall details" />
+              <select id="hd-filter-category" aria-label="Filter by category">
+                <option value="">All Categories</option>
+              </select>
+              <select id="hd-filter-occupancy" aria-label="Filter rows by occupancy">
+                <option value="ALL">All Rows</option>
+                <option value="OCCUPIED">Occupied Only</option>
+                <option value="EMPTY">Empty Only</option>
+              </select>
+              <select id="hd-sort" aria-label="Sort products">
+                <option value="NAME_ASC">Sort: Name A–Z</option>
+                <option value="QTY_DESC">Sort: Highest Qty</option>
+                <option value="VALUE_DESC">Sort: Highest Value</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Consolidated Product Summary</h2>
+              <span id="hd-prod-summary-count" class="badge neutral">0</span>
+            </div>
+            <div class="helper-text" style="margin-top:0;margin-bottom:8px;">
+              Same product stored across multiple rows of this hall is combined into one entry. Click any product to inspect row-wise quantities.
+            </div>
+            <div id="hd-products-table" class="table-wrap"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Storage Rows in This Hall</h2>
+              <span id="hd-rows-summary-count" class="badge neutral">0</span>
+            </div>
+            <div id="hd-rows-table" class="table-wrap"></div>
+          </div>
+        </section>
+
+        <!-- PAGE 4: LOCATIONS -->
+        <section id="page-locations" class="page-panel hidden">
+          <div class="card">
+            <div class="controls">
+              <input id="locations-search" type="search" placeholder="Search hall, row name or code..." aria-label="Search locations" />
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h2>Warehouse Halls &amp; Locations</h2>
+              <span id="locations-count" class="badge neutral">0</span>
+            </div>
+            <div id="tab-locations" class="table-wrap"></div>
+            <div id="locations-pagination" class="pagination-bar"></div>
+          </div>
+        </section>
+
+        <!-- PAGE 5: QR SCANNER -->
+        <section id="page-scanner" class="page-panel hidden">
+          <div class="card">
+            <div class="card-head">
+              <h2>QR Location Scanner</h2>
+              <span class="badge ok">Live Camera</span>
+            </div>
+            <div class="scanner-box">
+              <div class="controls">
+                <button id="scanner-start-btn" type="button" class="btn-primary">Start Camera</button>
+                <button id="scanner-stop-btn" type="button" class="btn-outline">Stop Camera</button>
+              </div>
+              <div id="scanner-status" class="banner" role="status"></div>
+              <div class="video-shell">
+                <video id="scanner-video" muted playsinline></video>
+                <div class="reticle" aria-hidden="true"></div>
+                <div class="reticle-hint">Align QR-Stock location label inside frame</div>
+              </div>
+              <div class="controls">
+                <input id="manual-qr-input" type="text" placeholder="QRSTK:LOC:<location-uuid> or location UUID" aria-label="Manual QR code or location UUID" />
+                <button id="manual-qr-btn" type="button" class="btn-primary">Lookup Location</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 6: TRANSACTIONS -->
+        <section id="page-transactions" class="page-panel hidden">
+          <div class="card">
+            <div class="controls">
+              <input id="tx-search" type="search" placeholder="Search product, reference or batch..." aria-label="Search transactions" />
+              <select id="tx-type-filter" aria-label="Filter by transaction type">
+                <option value="">All Types</option>
+                <option value="STOCK_IN">Stock In</option>
+                <option value="STOCK_OUT">Stock Out</option>
+                <option value="TRANSFER">Transfer</option>
+                <option value="ADJUSTMENT">Adjustment</option>
+                <option value="MATERIAL_ISSUE_TO_PRODUCTION">Material Issue</option>
+                <option value="REVERSAL">Reversal</option>
+              </select>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h2>Transactions Ledger (Read-Only)</h2>
+              <span id="tx-count" class="badge neutral">0</span>
+            </div>
+            <div id="tab-transactions" class="table-wrap"></div>
+            <div id="tx-pagination" class="pagination-bar"></div>
+          </div>
+        </section>
+
+        <!-- PAGE 7: PRODUCTION -->
+        <section id="page-production" class="page-panel hidden">
+          <div class="kpi-grid two">
+            <div class="card kpi-card">
+              <div class="kpi-top"><span class="kpi-label">Raw Material SKUs</span><span class="kpi-dot teal"></span></div>
+              <div class="kpi-value" id="prod-raw-count">0</div>
+              <div class="kpi-sub">Active raw materials</div>
+            </div>
+            <div class="card kpi-card">
+              <div class="kpi-top"><span class="kpi-label">Finished Goods SKUs</span><span class="kpi-dot green"></span></div>
+              <div class="kpi-value" id="prod-fg-count">0</div>
+              <div class="kpi-sub">Recorded separately via Stock In</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h2>Material Issues to Production</h2>
+              <span class="badge neutral">Read-Only</span>
+            </div>
+            <div id="tab-production-issues" class="table-wrap"></div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h2>Finished Goods Stock Overview</h2>
+            </div>
+            <div id="tab-production-fg" class="table-wrap"></div>
+          </div>
+        </section>
+
+        <!-- PAGE 8: DUPLICATE MANAGEMENT (READ-ONLY) -->
+        <section id="page-duplicates" class="page-panel hidden">
+          <div class="card readonly-notice">
+            <div class="card-head">
+              <div>
+                <h2>Duplicate Detection Report (Read-Only)</h2>
+                <div class="helper-text" style="margin-top:4px;">
+                  Inspect duplicates in Google Sheets safely. Archiving, merging, and restoring require the passcode-protected Android app.
+                </div>
+              </div>
+              <button id="dup-scan-btn" type="button" class="btn-primary">Scan Google Sheets</button>
+            </div>
+          </div>
+          <div class="kpi-grid">
+            <div class="card kpi-card">
+              <div class="kpi-label">Exact UUID Dups</div>
+              <div class="kpi-value accent-amber" id="dup-exact-uuid">0</div>
+            </div>
+            <div class="card kpi-card">
+              <div class="kpi-label">Conflicting UUID</div>
+              <div class="kpi-value accent-red" id="dup-conflict-uuid">0</div>
+            </div>
+            <div class="card kpi-card">
+              <div class="kpi-label">Potential / Diff UUID</div>
+              <div class="kpi-value" id="dup-potential">0</div>
+            </div>
+            <div class="card kpi-card">
+              <div class="kpi-label">Duplicate Stock Keys</div>
+              <div class="kpi-value accent-amber" id="dup-stock-keys">0</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h2>Flagged Groups</h2>
+              <span id="dup-groups-count" class="badge neutral">0</span>
+            </div>
+            <div id="tab-duplicates" class="table-wrap"></div>
+          </div>
+        </section>
+
+        <!-- PAGE 8B: RAW MATERIAL WEIGHT LEDGER (READ-ONLY) -->
+        <section id="page-weight-ledger" class="page-panel hidden">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Raw Material Weight Ledger</h2>
+                <p class="helper-text" style="margin:2px 0 0;">Read-only individual IN / OUT item weights with exact KG calculation loaded from the single cached snapshot.</p>
+              </div>
+              <span class="badge ok">READ-ONLY</span>
+            </div>
+            <div class="kpi-grid hall-kpi-strip" style="margin-top:12px;">
+              <div class="stat-chip"><span class="stat-chip-val color-in" id="wl-total-in">0.000 KG</span><span class="stat-chip-lbl" id="wl-in-count">0 IN entries</span></div>
+              <div class="stat-chip"><span class="stat-chip-val color-out" id="wl-total-out">0.000 KG</span><span class="stat-chip-lbl" id="wl-out-count">0 OUT entries</span></div>
+              <div class="stat-chip"><span class="stat-chip-val" id="wl-remaining">0.000 KG</span><span class="stat-chip-lbl">Remaining (IN − OUT)</span></div>
+              <div class="stat-chip"><span class="stat-chip-val" id="wl-material-count">0</span><span class="stat-chip-lbl">Materials</span></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Daily IN / OUT Summary</h2>
+            </div>
+            <div id="wl-daily-summary" class="wl-daily-strip"></div>
+          </div>
+
+          <div class="card">
+            <div class="controls" style="margin-bottom:12px;">
+              <input id="wl-search" type="search" placeholder="Search raw material name, code, or category..." aria-label="Search weight ledger materials" />
+              <select id="wl-category-filter" aria-label="Filter by category">
+                <option value="">All Categories</option>
+              </select>
+            </div>
+            <div id="wl-materials-grid" class="wl-materials-grid"></div>
+          </div>
+
+          <div id="wl-detail-card" class="card hidden">
+            <div class="card-head">
+              <div>
+                <h2 id="wl-detail-title">Material Weight Sheet</h2>
+                <div id="wl-detail-meta" class="helper-text" style="margin-top:2px;"></div>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <select id="wl-detail-day-filter" aria-label="Filter entries by date">
+                  <option value="">All Dates</option>
+                </select>
+                <button id="wl-detail-close-btn" type="button" class="btn-outline btn-sm">Close</button>
+              </div>
+            </div>
+            <div id="wl-detail-sheet" class="table-wrap"></div>
+          </div>
+        </section>
+
+        <!-- PAGE 9: REPORTS -->
+        <section id="page-reports" class="page-panel hidden">
+          <div class="card">
+            <div class="card-head">
+              <h2>Reports &amp; CSV Export</h2>
+              <button id="print-report-btn" type="button" class="btn-outline">Print View</button>
+            </div>
+            <p class="helper-text" style="margin-top:0;">
+              Export clean snapshots of your live read-only Google Sheets inventory data as CSV files.
+            </p>
+            <div class="export-grid">
+              <button type="button" class="btn-primary export-csv-btn" data-export="halls">Export Hall-Wise CSV</button>
+              <button type="button" class="btn-primary export-csv-btn" data-export="products">Export Products CSV</button>
+              <button type="button" class="btn-primary export-csv-btn" data-export="stock">Export Stock CSV</button>
+              <button type="button" class="btn-primary export-csv-btn" data-export="locations">Export Locations CSV</button>
+              <button type="button" class="btn-primary export-csv-btn" data-export="transactions">Export Transactions CSV</button>
+              <button type="button" class="btn-outline export-csv-btn" data-export="lowstock">Export Low Stock CSV</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h2>Sync Status &amp; Diagnostics</h2>
+            </div>
+            <div id="tab-sync"></div>
+          </div>
+        </section>
+
+        <!-- Shared Location Detail Drilldown Card -->
+        <section id="location-detail-card" class="card hidden">
+          <div class="card-head">
+            <h2 id="location-detail-title">Location Stock</h2>
+            <button id="close-location-btn" type="button" class="btn-outline btn-sm">Close</button>
+          </div>
+          <div id="location-detail-meta" class="helper-text" style="margin-top:0;margin-bottom:10px;"></div>
+          <div id="location-detail-body" class="table-wrap"></div>
+          <div class="loc-history-cta-wrap">
+            <button id="view-location-history-btn" type="button" class="btn-navy-history">
+              <span class="btn-history-left">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/><path d="M12 7v5l4 2"/></svg>
+                <span>View Location History</span>
+              </span>
+              <span class="btn-history-right">
+                <span id="location-history-count-pill" class="history-count-pill">0</span>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+              </span>
+            </button>
+          </div>
+        </section>
+
+        <!-- PAGE 10: DEDICATED LOCATION HISTORY -->
+        <section id="page-location-history" class="page-panel hidden">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 id="loc-hist-title">Location History</h2>
+                <div id="loc-hist-subtitle" class="helper-text" style="margin-top:2px;"></div>
+              </div>
+              <button id="loc-hist-back-btn" type="button" class="btn-outline btn-sm">Back to Location</button>
+            </div>
+            <div class="kpi-grid loc-hist-stats">
+              <div class="stat-chip"><span class="stat-chip-val" id="loc-hist-total">0</span><span class="stat-chip-lbl">Total</span></div>
+              <div class="stat-chip"><span class="stat-chip-val color-in" id="loc-hist-in">0</span><span class="stat-chip-lbl">In</span></div>
+              <div class="stat-chip"><span class="stat-chip-val color-out" id="loc-hist-out">0</span><span class="stat-chip-lbl">Out</span></div>
+              <div class="stat-chip"><span class="stat-chip-val color-transfer" id="loc-hist-transfer">0</span><span class="stat-chip-lbl">Transfer</span></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="controls">
+              <input id="loc-hist-search" type="search" placeholder="Search product, code, reference or notes..." aria-label="Search location history" />
+              <select id="loc-hist-type-filter" aria-label="Filter by transaction type">
+                <option value="">All Types</option>
+                <option value="STOCK_IN">Stock In</option>
+                <option value="STOCK_OUT">Stock Out</option>
+                <option value="TRANSFER">Transfer</option>
+                <option value="MATERIAL_ISSUE_TO_PRODUCTION">Production Issue</option>
+                <option value="ADJUSTMENT">Adjustment</option>
+                <option value="REVERSAL">Reversal</option>
+              </select>
+              <input id="loc-hist-from" type="date" aria-label="From date" />
+              <input id="loc-hist-to" type="date" aria-label="To date" />
+              <button id="loc-hist-clear-btn" type="button" class="btn-outline btn-sm">Clear</button>
+            </div>
+          </div>
+
+          <div id="loc-hist-status" class="banner" role="status"></div>
+          <div id="loc-hist-list" class="tx-card-list"></div>
+          <div id="loc-hist-pagination" class="pagination-bar"></div>
+        </section>
+
+        <!-- Transaction Detail Modal -->
+        <div id="tx-detail-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="tx-detail-modal-title">
+          <div class="modal-card">
+            <div class="card-head">
+              <h2 id="tx-detail-modal-title">Transaction Details</h2>
+              <button id="tx-detail-close-btn" type="button" class="btn-outline btn-sm">Close</button>
+            </div>
+            <div id="tx-detail-modal-body" class="modal-body"></div>
+          </div>
+        </div>
+
+        <!-- Row-Wise Product Distribution Modal -->
+        <div id="hall-dist-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="hall-dist-modal-title">
+          <div class="modal-card">
+            <div class="card-head">
+              <div>
+                <h2 id="hall-dist-modal-title">Row-Wise Distribution</h2>
+                <div id="hall-dist-modal-sub" class="helper-text" style="margin-top:2px;"></div>
+              </div>
+              <button id="hall-dist-close-btn" type="button" class="btn-outline btn-sm">Close</button>
+            </div>
+            <div id="hall-dist-modal-body" class="modal-body"></div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <span id="footer-build">Read-only mirror powered by Google Apps Script</span>
+        <span>QR-Stock Organizer • Enterprise ERP</span>
+      </footer>
+    </div>
+
+    <!-- Mobile Bottom Navigation (matches Android app: Dashboard, Products, Scan, Inventory, More) -->
+    <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+      <button type="button" class="bnav-btn active" data-page="dashboard">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <span>Dashboard</span>
+      </button>
+      <button type="button" class="bnav-btn" data-page="products">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        <span>Products</span>
+      </button>
+      <button type="button" class="bnav-btn bnav-scan" data-page="scanner" aria-label="Scan QR">
+        <span class="bnav-scan-circle">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="10" height="10" rx="1"/></svg>
+        </span>
+        <span>Scan</span>
+      </button>
+      <button type="button" class="bnav-btn" data-page="stock">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/></svg>
+        <span>Inventory</span>
+      </button>
+      <button type="button" class="bnav-btn" id="mobile-more-btn">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span>More</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/cache.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/qr-scanner.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
