@@ -1,0 +1,19 @@
+        {
+          "websiteVersion": "2.1.0",
+          "generatedAt": "2026-12-25T08:58:50Z",
+          "algorithm": "SHA-256",
+          "files": [
+            { "path": "README.txt", "sizeBytes": 1206, "sha256": "4f206b2591b552e6f1845a4c2e72f7a64c75e530105ea42fcb071cf940a5629a" },
+{ "path": "assets/favicon.svg", "sizeBytes": 551, "sha256": "784d2fc4203354c4a4c6191fe5244c12ab9677e035d7419d68edb7238400559b" },
+{ "path": "assets/icon.svg", "sizeBytes": 1107, "sha256": "721c6e99298fb4f082126f1afb010bb22b85aeef5d9f2c861554db10b0a89dc8" },
+{ "path": "build-info.json", "sizeBytes": 274, "sha256": "4251cc7cb2af63bb6ae71f28bc14e0d59667832e48d373e05b3808ca8cd4b987" },
+{ "path": "css/styles.css", "sizeBytes": 39921, "sha256": "f9b786d35f26bca203de6c7f8507ba68094c1edb67b407b370cb392a0b41c057" },
+{ "path": "index.html", "sizeBytes": 45168, "sha256": "ee5c51d39e02ed12f18ca108b76e78a44c5bbacb7d153f5a12b2b05ee1455865" },
+{ "path": "js/app.js", "sizeBytes": 102265, "sha256": "3784b4e01e8c5fb8614b7277c8e9c2514a8492673b3c90f6cf62d9365bda6f20" },
+{ "path": "js/cache.js", "sizeBytes": 8964, "sha256": "28c0e58a29bb711d9b210bf080756249c821184e28df258c7becf0bbed3515e6" },
+{ "path": "js/config.js", "sizeBytes": 668, "sha256": "abc12b87a2b738dabb7de8036760e300dcbf24b414ec965360c462c65318aad9" },
+{ "path": "js/qr-scanner.js", "sizeBytes": 3165, "sha256": "cd3fcc3069cb0829ae5a2327c3aa1569e9405ac786bf8e2bc0ab35e9e1b1104f" },
+{ "path": "js/store.js", "sizeBytes": 37454, "sha256": "80d4abbfbdc2351d7f2ab9f150c9b74a684a4f0f4c4063a802cc93319b8fd8fd" },
+{ "path": "version.json", "sizeBytes": 985, "sha256": "6a917abe30520c1c420d7fe6dde728a3091476d4d832a39181288ce6106e9c3b" }
+          ]
+        }
